@@ -1,0 +1,7 @@
+# Only the files the page needs are published
+/*
+!/.gitignore
+!/index.html
+!/scene.min.js
+!/CV.pdf
+!/fonts/
