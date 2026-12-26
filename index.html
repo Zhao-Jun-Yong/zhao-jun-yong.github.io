@@ -1,23 +1,28 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Zhao-Jun Yong</title>
+<meta name="description" content="PhD candidate in wetland ecology at National Chung Hsing University, Taiwan. I study carbon and greenhouse gases in mangroves and aquaculture ponds.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://zhao-jun-yong.github.io/"><meta property="og:title" content="Zhao-Jun Yong"><meta property="og:description" content="PhD candidate in wetland ecology at National Chung Hsing University, Taiwan. I study carbon and greenhouse gases in mangroves and aquaculture ponds.">
+<meta property="og:image" content="https://zhao-jun-yong.github.io/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A pixel-style mangrove creek with a researcher in green waders and a husky"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%233f8763' d='M2 0h4v1h1v1h1v2H0V2h1V1h1z'/%3E%3Cpath fill='%2377a86b' d='M2 1h3v1H2z'/%3E%3Cpath fill='%238a5f45' d='M3 4h2v1h1v1h1v2H6V6H5v2H3V6H2v2H1V6h1V5h1z'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:"JetBrains Mono";src:url(fonts/JetBrainsMono-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url(fonts/JetBrainsMono-Bold.woff2) format("woff2");font-weight:600 700;font-display:swap}
 :root{--bg:#dde3d3;--ink:#24352c;--link:#2c5f4c}.night{--bg:#15130f;--ink:#f3e6cf;--link:#f0b661;color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "JetBrains Mono",ui-monospace,Menlo,monospace;font-variant-ligatures:none}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:15px/1.6 "JetBrains Mono",ui-monospace,Menlo,monospace;font-variant-ligatures:none}
 header p{max-width:80ch}header{padding:20px 24px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}h1{font-size:26px;line-height:1.2;margin:0}p{margin:4px 0}
 a{color:var(--link)}nav{padding:0 24px 20px;display:flex;flex-wrap:wrap;gap:6px 22px}nav a{padding:6px 0}
-#buttons{display:flex;flex-direction:column;gap:8px}#play svg{display:block;margin:auto}#toggle,#play{font:inherit;font-size:14px;white-space:nowrap;color:var(--ink);background:none;border:2px solid var(--ink);border-radius:5px;padding:6px 12px;min-height:40px;cursor:pointer}
-#stage{position:relative;height:min(78vh,720px);min-height:380px;overflow:hidden}
+#buttons{display:flex;flex-direction:column;gap:8px}#play svg{display:block;margin:auto}#toggle,#play{min-width:88px;font:inherit;font-size:14px;white-space:nowrap;color:var(--ink);background:none;border:2px solid var(--ink);border-radius:5px;padding:6px 12px;min-height:40px;cursor:pointer}
+#stage{position:relative;flex:1;min-height:380px;overflow:hidden}
 canvas{position:absolute;inset:0;cursor:grab}
-main{position:relative}.tag{font-family:inherit;cursor:pointer;position:absolute;left:0;top:0;background:#fff;color:#17302b;text-decoration:none;font-weight:600;font-size:14px;line-height:1;padding:7px 10px;border-radius:5px;border:2px solid #17302b;white-space:nowrap}
+main{position:relative;flex:1;display:flex;flex-direction:column;min-width:0}.tag{font-family:inherit;cursor:pointer;position:absolute;left:0;top:0;background:#fff;color:#17302b;text-decoration:none;font-weight:600;font-size:14px;line-height:1;padding:7px 10px;border-radius:5px;border:2px solid #17302b;white-space:nowrap}
 a.tag:not(:focus-visible){opacity:0;pointer-events:none} /* labels show only to keyboard users; screen readers still read them */
 .tag:hover{background:#17302b;color:#fff}.bubble{border-radius:14px;pointer-events:none;white-space:pre;text-align:center;line-height:1.3}.bubble::after{content:'';position:absolute;left:50%;bottom:-7px;width:10px;height:10px;margin-left:-6px;background:#fff;border:solid #17302b;border-width:0 2px 2px 0;transform:rotate(45deg)}.bubble:hover{background:#fff;color:#17302b}[hidden]{display:none}
 :focus-visible{outline:3px solid #c8641c;outline-offset:2px}
-@media(max-width:600px){#stage{height:104vw;min-height:0}.tag{font-size:11px;padding:4px 6px}}
+@media(max-width:600px){#stage{min-height:104vw}.tag{font-size:11px;padding:4px 6px}}
+@media(max-height:500px) and (orientation:landscape){body{flex-direction:row}header{flex:0 0 250px;flex-direction:column;justify-content:flex-start;padding-right:0}#buttons{flex-direction:row}#stage{min-height:0}}
 </style></head><body>
-<header><div><h1>Zhao-Jun Yong</h1><p>PhD candidate in wetland ecology at National Chung Hsing University, Taiwan. I study carbon and greenhouse gases in mangroves and aquaculture ponds.</p></div><div id="buttons"><button id="toggle" type="button">Day / Night</button><button id="play" type="button"></button></div></header>
+<header><div><h1>Zhao-Jun Yong</h1><p>PhD candidate in wetland ecology at National Chung Hsing University, Taiwan. I&nbsp;study carbon and greenhouse gases in mangroves and aquaculture ponds.</p></div><div id="buttons"><button id="toggle" type="button">Day / Night</button><button id="play" type="button"></button></div></header>
 <main><div id="stage"></div>
 <!-- scene.js finds each object by data-object and puts the same link on it -->
 <nav aria-label="Links">
@@ -27,5 +32,5 @@ a.tag:not(:focus-visible){opacity:0;pointer-events:none} /* labels show only to 
 <a data-object="notebook" href="https://www.researchgate.net/profile/Zhao-Jun-Yong" target="_blank" rel="noopener">Publications</a>
 </nav>
 </main>
-<script src="scene.min.js?v=e73b6d9e"></script>
+<script src="scene.min.js?v=f818a86b"></script>
 </body></html>
