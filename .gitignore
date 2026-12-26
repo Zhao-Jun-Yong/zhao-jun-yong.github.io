@@ -1,7 +1,9 @@
-# Only the files the page needs are published
+# Only the page's files and their source are published
 /*
 !/.gitignore
 !/index.html
 !/scene.min.js
+!/scene.js
+!/build.sh
 !/preview.png
 !/fonts/
