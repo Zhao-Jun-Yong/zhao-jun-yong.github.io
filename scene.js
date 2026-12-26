@@ -74,9 +74,6 @@ for(const x of [15,35])fill(x,x,DECK-2,DECK-2,-29,35,C.wood[1]);
 const lamps=[[-36,36,-2],[35,-29,DECK]];
 for(const [x,z,y] of lamps){on(land,x,y,z);fill(0,0,0,9,0,0,C.wood[1]);fill(-1,1,10,10,-1,1,'#2b2c30');fill(-1,1,14,14,-1,1,'#2b2c30');dot(0,15,0,'#2b2c30');on(glow,x,y,z);fill(-1,1,11,13,-1,1,C.lamp?'#ffc65c':'#fff1c4')}
 
-// Two fiddler crabs on the mud
-for(const [x,z] of [[-19,18],[-30,12]]){on(land,x,Math.max(0,level(x,z)),z);fill(-1,1,1,1,0,1,C.mail[0]);both(2,2,0,0,0,1,C.mail[0]);fill(2,3,1,2,2,2,'#fff1dc')}
-
 // LI-COR trace gas analyzer: grey hard case with handle, latches, label and ports on its side
 on(land,26,DECK,22);const g1='#8b939b',g2='#737b84',g3='#a1a9b0';
 fill(-9,9,0,13,-3,3,g1);for(const x of [-9,9])for(const y of [0,13])fill(x,x,y,y,-3,3,null);fill(-9,9,1,12,0,0,g2);fill(-9,9,13,13,0,0,g2);
@@ -135,9 +132,6 @@ fill(-2,2,1,1,5,7,'#33262b');both(3,3,1,2,4,5,'#33262b');
 on(jaw);fill(-2,2,-1,-1,1,3,fur);fill(-1,1,0,0,1,5,'#ee8d97');fill(-1,1,-1,-1,5,5,'#ee8d97');dot(0,-1,5,'#dc7480');dot(0,-2,5,'#ee8d97');
 on(tail);fill(-1,1,0,2,-3,1,coat);fill(0,3,0,2,-5,-3,coat);fill(3,6,0,2,-5,-3,coat);fill(5,7,0,3,-4,0,ash);fill(5,7,0,3,0,2,fur);fill(5,6,1,2,3,3,fur);
 
-// Fish in the creek, drawn along x
-const fish=[-20,-2,4].map((z,i)=>{const f=layer();on(f);fill(-2,3,0,0,0,1,'#ffe0b8');fill(-2,3,1,1,0,1,'#f2934a');fill(2,2,1,1,0,1,'#20252e');fill(-1,1,2,2,0,0,'#d9732f');fill(-3,-3,0,1,0,0,'#d9732f');fill(-4,-4,-1,2,0,0,'#d9732f');return {f,z,a:i*2}});
-
 // ---- Turn the cubes into one mesh per layer: only visible faces, with soft dark corners where cubes meet
 const FACES=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
 const build=l=>{const pos=[],nor=[],col=[],c=new T.Color(),has=p=>l.cells.has(key(...p));
@@ -155,7 +149,7 @@ const build=l=>{const pos=[],nor=[],col=[],c=new T.Color(),has=p=>l.cells.has(ke
 build(land);const headMesh=build(head);headMesh.receiveShadow=false; // keeps the brim's shadow off the face
 build(water);build(glow);const dogHeadMesh=build(dogHead),tailMesh=build(tail);dogHeadMesh.receiveShadow=false;
 const jawMesh=build(jaw);dogHeadMesh.add(jawMesh);const glintMesh=build(glints);glintMesh.castShadow=false;
-const flies=C.lamp?Array.from({length:14},(_,i)=>{const f=layer(0,0,0,'glow');on(f);dot(0,0,0,'#ffe28a');const m=build(f);m.scale.setScalar(.8);return {m,x:-24+rnd(i,1,1)*50,y:9+rnd(i,2,1)*16,z:-24+rnd(i,3,1)*50}}):[],lights=[];for(const o of fish)o.mesh=build(o.f);
+const flies=C.lamp?Array.from({length:14},(_,i)=>{const f=layer(0,0,0,'glow');on(f);dot(0,0,0,'#ffe28a');const m=build(f);m.scale.setScalar(.8);return {m,x:-24+rnd(i,1,1)*50,y:9+rnd(i,2,1)*16,z:-24+rnd(i,3,1)*50}}):[],lights=[];
 const armMesh=build(arm);
 // leaves fall only under the trees, so they never cross the objects
 const falling=C.lamp?[]:Array.from({length:16},(_,i)=>{const f=layer();on(f);dot(0,0,0,C.leaf[i%2]);dot(1,0,0,C.leaf[i%2]);return {m:build(f),...(i%2?{x:-28+rnd(i,1,1)*60,z:-35+rnd(i,3,1)*6}:{x:-35+rnd(i,3,1)*6,z:-28+rnd(i,1,1)*60}),a:rnd(i,2,1)}});
@@ -216,7 +210,6 @@ function draw(now){
  headMesh.rotation.y=.5+Math.sin(t/1500)*.28;
  const p=t%8000-800,up=p<0||p>3000?0:Math.min(1,p/450,(3000-p)/450);armMesh.rotation.set(0,up*.75,up*(2.2+.35*Math.sin(p/120))); // waves every 8 seconds
  falling.forEach(({m,x,z,a},i)=>{const q=(t/9000+a)%1;m.position.set(x+Math.sin(t/700+i)*3,34*(1-q),z+Math.cos(t/900+i)*2);m.rotation.set(t/600+i,t/800,0);m.scale.setScalar(Math.min(1,q*8,(1-q)*8)+.001)});
- for(const {mesh,z,a} of fish){const q=t/2600+a,p=z+7*Math.sin(q),dir=Math.cos(q)>0?1:-1;const j=(t/5000+a/6)%1/.2,air=j<1?Math.sin(j*Math.PI):0;mesh.position.set(creek(p),-1.6+air*10,p);mesh.rotation.set(0,-dir*Math.PI/2,j<1?Math.cos(j*Math.PI)*.8:0)} // each fish jumps every 5 seconds
  const look=Math.tanh(3*Math.sin(t/1100)); // -1 = his right, 1 = his left; holds each side before turning
  const turnBy=(barking?.7:.45+look*.75)-turn;turn+=turnBy*.12; // faces the visitor while barking
  dogHeadMesh.position.set(DX,DY+12+open*2.5,DZ+1+open*2);jawMesh.rotation.x=.05+open*.95;dogHeadMesh.rotation.set(-.05-open*.5,turn,Math.sin(t/3100)*.07);tailMesh.rotation.y=Math.sin(t/110)*.38; // he looks around and wags
